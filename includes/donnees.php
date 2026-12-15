@@ -44,6 +44,46 @@ function super_infolettre_creer_table() {
 }
 
 /**
+ * Indique si un courriel est déjà inscrit.
+ *
+ * @param string $courriel Courriel à chercher.
+ * @return bool
+ */
+function super_infolettre_courriel_existe( $courriel ) {
+	global $wpdb;
+
+	$nom_table = super_infolettre_nom_table();
+	$nombre    = $wpdb->get_var(
+		$wpdb->prepare( "SELECT COUNT(*) FROM $nom_table WHERE courriel = %s", $courriel )
+	);
+
+	return (int) $nombre > 0;
+}
+
+/**
+ * Enregistre une nouvelle inscription.
+ *
+ * @param string $nom      Nom de la personne.
+ * @param string $courriel Courriel de la personne.
+ * @return bool Vrai si l'enregistrement a réussi.
+ */
+function super_infolettre_inserer_inscription( $nom, $courriel ) {
+	global $wpdb;
+
+	$resultat = $wpdb->insert(
+		super_infolettre_nom_table(),
+		array(
+			'nom'              => $nom,
+			'courriel'         => $courriel,
+			'date_inscription' => current_time( 'mysql' ),
+		),
+		array( '%s', '%s', '%s' )
+	);
+
+	return false !== $resultat;
+}
+
+/**
  * Crée les options avec leurs valeurs par défaut.
  * add_option() ne remplace pas une option qui existe déjà.
  */
