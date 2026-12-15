@@ -84,6 +84,21 @@ function super_infolettre_inserer_inscription( $nom, $courriel ) {
 }
 
 /**
+ * Retourne toutes les inscriptions, de la plus récente à la plus ancienne.
+ *
+ * @return array Liste d'objets (nom, courriel, date_inscription).
+ */
+function super_infolettre_obtenir_inscriptions() {
+	global $wpdb;
+
+	$nom_table = super_infolettre_nom_table();
+
+	return $wpdb->get_results(
+		"SELECT nom, courriel, date_inscription FROM $nom_table ORDER BY date_inscription DESC"
+	);
+}
+
+/**
  * Crée les options avec leurs valeurs par défaut.
  * add_option() ne remplace pas une option qui existe déjà.
  */

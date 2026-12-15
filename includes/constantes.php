@@ -28,6 +28,7 @@ define( 'SUPER_INFOLETTRE_PARAMETRE_STATUT', 'infolettre' );
 // Administration.
 define( 'SUPER_INFOLETTRE_CAPACITE', 'manage_options' );
 define( 'SUPER_INFOLETTRE_PAGE_REGLAGES', 'super-infolettre' );
+define( 'SUPER_INFOLETTRE_PAGE_INSCRIPTIONS', 'super-infolettre-inscriptions' );
 define( 'SUPER_INFOLETTRE_GROUPE_REGLAGES', 'super_infolettre_reglages' );
 
 // Valeurs par défaut des options.

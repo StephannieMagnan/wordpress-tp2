@@ -31,6 +31,15 @@ function super_infolettre_ajouter_menu() {
 		SUPER_INFOLETTRE_PAGE_REGLAGES,
 		'super_infolettre_afficher_reglages'
 	);
+
+	add_submenu_page(
+		SUPER_INFOLETTRE_PAGE_REGLAGES,
+		'Inscriptions à l\'infolettre',
+		'Inscriptions',
+		SUPER_INFOLETTRE_CAPACITE,
+		SUPER_INFOLETTRE_PAGE_INSCRIPTIONS,
+		'super_infolettre_afficher_inscriptions'
+	);
 }
 add_action( 'admin_menu', 'super_infolettre_ajouter_menu' );
 
@@ -145,6 +154,46 @@ function super_infolettre_afficher_reglages() {
 
 			<?php submit_button(); ?>
 		</form>
+	</div>
+	<?php
+}
+
+/**
+ * Affiche la liste des personnes inscrites.
+ */
+function super_infolettre_afficher_inscriptions() {
+	if ( ! current_user_can( SUPER_INFOLETTRE_CAPACITE ) ) {
+		return;
+	}
+
+	$inscriptions = super_infolettre_obtenir_inscriptions();
+	$format_date  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+	?>
+	<div class="wrap">
+		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+
+		<?php if ( empty( $inscriptions ) ) : ?>
+			<p>Aucune inscription pour le moment.</p>
+		<?php else : ?>
+			<table class="widefat striped">
+				<thead>
+					<tr>
+						<th scope="col">Nom</th>
+						<th scope="col">Courriel</th>
+						<th scope="col">Date d'inscription</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $inscriptions as $inscription ) : ?>
+						<tr>
+							<td><?php echo esc_html( $inscription->nom ); ?></td>
+							<td><?php echo esc_html( $inscription->courriel ); ?></td>
+							<td><?php echo esc_html( mysql2date( $format_date, $inscription->date_inscription ) ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		<?php endif; ?>
 	</div>
 	<?php
 }
