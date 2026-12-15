@@ -16,6 +16,7 @@ define( 'SUPER_INFOLETTRE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SUPER_INFOLETTRE_CHEMIN . 'includes/constantes.php';
 require_once SUPER_INFOLETTRE_CHEMIN . 'includes/donnees.php';
+require_once SUPER_INFOLETTRE_CHEMIN . 'includes/formulaire.php';
 
 /**
  * Prépare la base de données lorsque l'extension est activée.

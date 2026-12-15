@@ -1,0 +1,45 @@
+/* Les couleurs de fond et de texte sont ajoutées par l'extension. */
+
+.super-infolettre {
+	padding: 2rem 1rem;
+	text-align: center;
+}
+
+.super-infolettre__titre {
+	margin: 0 0 1rem;
+	color: inherit;
+}
+
+.super-infolettre__message {
+	margin: 0 0 1rem;
+	font-weight: bold;
+}
+
+.super-infolettre__formulaire {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.super-infolettre__champ {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin: 0;
+	text-align: left;
+}
+
+.super-infolettre__bouton {
+	padding: 0.5rem 1.5rem;
+	border: 2px solid currentColor;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.super-infolettre__bouton:hover,
+.super-infolettre__bouton:focus {
+	opacity: 0.8;
+}
