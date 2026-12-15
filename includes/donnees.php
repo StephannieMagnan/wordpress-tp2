@@ -107,3 +107,22 @@ function super_infolettre_creer_options() {
 	add_option( SUPER_INFOLETTRE_OPTION_COULEUR_FOND, SUPER_INFOLETTRE_COULEUR_FOND_DEFAUT );
 	add_option( SUPER_INFOLETTRE_OPTION_COULEUR_TEXTE, SUPER_INFOLETTRE_COULEUR_TEXTE_DEFAUT );
 }
+
+/**
+ * Supprime la table des inscriptions.
+ */
+function super_infolettre_supprimer_table() {
+	global $wpdb;
+
+	$nom_table = super_infolettre_nom_table();
+	$wpdb->query( "DROP TABLE IF EXISTS $nom_table" );
+}
+
+/**
+ * Supprime les options de l'extension.
+ */
+function super_infolettre_supprimer_options() {
+	delete_option( SUPER_INFOLETTRE_OPTION_TITRE );
+	delete_option( SUPER_INFOLETTRE_OPTION_COULEUR_FOND );
+	delete_option( SUPER_INFOLETTRE_OPTION_COULEUR_TEXTE );
+}
