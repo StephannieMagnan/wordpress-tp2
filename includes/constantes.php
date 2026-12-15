@@ -25,6 +25,11 @@ define( 'SUPER_INFOLETTRE_ACTION', 'super_infolettre_inscrire' );
 define( 'SUPER_INFOLETTRE_NONCE', 'super_infolettre_nonce' );
 define( 'SUPER_INFOLETTRE_PARAMETRE_STATUT', 'infolettre' );
 
+// Administration.
+define( 'SUPER_INFOLETTRE_CAPACITE', 'manage_options' );
+define( 'SUPER_INFOLETTRE_PAGE_REGLAGES', 'super-infolettre' );
+define( 'SUPER_INFOLETTRE_GROUPE_REGLAGES', 'super_infolettre_reglages' );
+
 // Valeurs par défaut des options.
 define( 'SUPER_INFOLETTRE_TITRE_DEFAUT', 'Abonnez-vous à notre infolettre' );
 define( 'SUPER_INFOLETTRE_COULEUR_FOND_DEFAUT', '#1d2327' );
